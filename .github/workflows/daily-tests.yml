@@ -48,7 +48,9 @@ jobs:
 
       - name: moon test
         run: |
-          moon test --target wasm
+          # Workaround for a moonc v1.0.0-rc3+59b6157b9 bug:
+          # https://github.com/moonbitlang/moon/issues/2826#issuecomment-8017284250
+          MOON_SEPARATE_COMPILATION=0 moon test --target wasm
           moon test --target js
 
       - name: format diff
